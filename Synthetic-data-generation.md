@@ -7,7 +7,7 @@ The dashboard allows the health professional to see all home-quarantined and hom
 So, to develop, test or demo the dashboard, large amounts of data are needed. It is not feasible to generate these data of multiple simulated patients manually by testers since the mobile app requires cellphone numbers for logging in, as well as large amounts of geolocation and health status data are needed. This necessitates the need to generate a large synthetic data set.
 
 ## References: 
-* the [current database schema](https://github.com/covenantproject/cov-backend/blob/release1/docs/Covenant-db-release1-schema.html) is referred to in the following description. Many char/varchar fields have CHECK CONSTRAINTS that specify the allowed values - please use the allowed values for these columns.
+* the [current database schema](https://github.com/covenantproject/cov-backend/blob/release1/docs/Covenant-db-release1-schema.html) is referred to in the following description. Many char/varchar fields have CHECK CONSTRAINTS that specify the allowed values - please use the allowed values for these columns. (Tip: download the file and open with a web browser. It's an HTML file, but github file browser will not render it as a webpage, it might just show the HTML code.)
 * Database [creation scripts are here](https://github.com/covenantproject/cov-backend/tree/release1/DB%20Script) - the scripts can be run on a PostgreSQL database. They will create a schema, tables and add the CHECK CONSTRAINTS and table/column descriptions.
 
 ## Synthetic data requirements
