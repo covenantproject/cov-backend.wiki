@@ -1,11 +1,16 @@
+# Synthetic Data Generation Requirements for Covenant Project
+
 Synthetic data is data that are artificially created without using the application that would create the data in production use. To test the Covenant health professional dashboard ("dashboard"), a reasonably large amount of data is needed. 
 
 The dashboard allows the health professional to see all home-quarantined and home-isolated patients under their care. It allows them to see patients who have health alerts, geofence alerts or pending requests at a glance. It also allows the health professionals or administrators to see the trends of the number of home-quaratined or home-isolated patients by location (country, state, district, etc.) or by time (day, week, month).
 
 So, to develop, test or demo the dashboard, large amounts of data are needed. It is not feasible to generate these data of multiple simulated patients manually by testers since the mobile app requires cellphone numbers for logging in, as well as large amounts of geolocation and health status data are needed. This necessitates the need to generate a large synthetic data set.
 
-Steps to generate synthetic data:
-[Reference: the [current database schema](https://github.com/covenantproject/cov-backend/blob/release1/docs/Covenant-db-release1-schema.html) is referred to in the following description. Many char/varchar fields have CHECK CONSTRAINTS that specify the allowed values - please use the allowed values for these columns].
+## References: 
+* the [current database schema](https://github.com/covenantproject/cov-backend/blob/release1/docs/Covenant-db-release1-schema.html) is referred to in the following description. Many char/varchar fields have CHECK CONSTRAINTS that specify the allowed values - please use the allowed values for these columns.
+* Database [creation scripts are here](https://github.com/covenantproject/cov-backend/tree/release1/DB%20Script) - the scripts can be run on a PostgreSQL database. They will create a schema, tables and add the CHECK CONSTRAINTS and table/column descriptions.
+
+## Synthetic data requirements
 
 1. Table location_hierarchy: This table has hierarchical information about countries, states, districts, cities, health departments, hospitals, etc., i.e. both geographical locations and health fare facilities. For health care facilities, the assign_patients is set to true, and a foreign key is set to the address table with their address filled out. Countries are already filled out. Some states are filled out. We need to fill out US states, and then counties for Utah. You can follow the example I've filled out for Madurai district in Tamil Nadu state of India.
 
